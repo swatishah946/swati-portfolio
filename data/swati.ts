@@ -21,6 +21,16 @@ export type Project = {
   links: { live?: string; github?: string };
 };
 
+export type Experience = {
+  company: string;
+  role: string;
+  period: string;
+  /** The project built during this role, linked to its entry in Selected work. */
+  project: { name: string; id: string; live?: string };
+  points: string[];
+  stack: string[];
+};
+
 export const profile = {
   name: "Swati Shah",
   firstName: "Swati",
@@ -51,23 +61,64 @@ export const profile = {
   },
 };
 
+export const experience: Experience[] = [
+  {
+    company: "Moonstack Private Limited",
+    role: "Full Stack Developer Intern",
+    period: "May – Jun 2026",
+    project: { name: "VedaAI", id: "vedaai", live: "https://veda-ai-ai-asssessment-creator.vercel.app/" },
+    points: [
+      "After MERN stack training, built VedaAI, an AI exam-paper generator for teachers, with Next.js and Node.js.",
+      "Moved slow Gemini generation jobs to a BullMQ worker so the API responds instantly, with Socket.IO telling teachers when a paper is ready.",
+      "Added PDF upload so questions are based on teachers’ notes, and cut load times to under 20 ms with Redis.",
+    ],
+    stack: ["Next.js", "Node.js", "Gemini API", "BullMQ", "Socket.IO", "Redis"],
+  },
+];
+
 export const projects: Project[] = [
+  {
+    id: "baysync",
+    name: "BaySync",
+    tagline: "Workshop scheduling and recovery for car dealerships",
+    status: "Live",
+    period: "Nov – Dec 2026",
+    audience: "Dealership service managers, technicians, parts counters and customers",
+    summary:
+      "When a technician takes leave, a part arrives late or a customer doesn’t show up, BaySync finds the affected visits and proposes recovery plans. The service manager sees the effect on each customer before publishing a change.",
+    flow: ["Disruption", "FastAPI", "OR-Tools CP-SAT", "Rule validator", "Manager approval", "Redis Streams", "WebSockets"],
+    highlights: [
+      "The OR-Tools CP-SAT solver allocates technicians and bays, checking skills, certifications, shifts and parts, and generates recovery plans in seconds.",
+      "Every plan is checked against safety rules by an independent validator before the manager approves it.",
+      "Gemini drafts repair findings from photos and answers questions from live workshop data, with guards that block AI-invented numbers and a rule-based fallback.",
+      "A transactional outbox, Redis Streams and WebSockets keep all four role-based apps in sync, so no schedule change is lost.",
+    ],
+    credit: "Built by team Hersheys (Mragakshi Garg, Advika Tiwari and Swati Shah) for Tekion’s Tek-Qubit: Women of Impact 2026 hackathon.",
+    stack: ["Python", "FastAPI", "Next.js", "PostgreSQL", "OR-Tools", "Redis", "WebSockets", "Gemini API", "Docker"],
+    links: { live: "https://bay-sync.vercel.app/", github: "https://github.com/swatishah946/BaySync" },
+  },
   {
     id: "voicekhata",
     name: "VoiceKhata",
-    tagline: "WhatsApp voice notes become ledger entries and invoices",
+    tagline: "WhatsApp voice notes become ledger entries",
     status: "Live",
-    period: "May 2026 – present",
+    period: "May – Jul 2026",
     audience: "Stone merchants, wholesalers and hardware shops",
     summary:
-      "A shop owner sends a Hindi or English voice note on WhatsApp. VoiceKhata transcribes it, records the sale in a ledger and replies with a PDF bill.",
-    flow: ["WhatsApp", "Webhook", "BullMQ", "Gemini", "Llama-3", "PostgreSQL", "PDF bill"],
+      "A shop owner sends a Hindi or Hinglish voice note on WhatsApp. VoiceKhata turns it into a ledger entry, and the owner confirms before any balance changes.",
+    flow: ["WhatsApp", "Webhook", "PostgreSQL", "BullMQ", "Groq Whisper", "Gemini", "Owner confirms"],
     highlights: [
-      "Queue-based backend (BullMQ + Redis) answers WhatsApp instantly and retries failed AI calls, with model fallbacks so no entry is lost.",
-      "Gemini transcribes mixed-language audio; Llama-3 returns strict JSON with the intent, item, quantity and party.",
-      "Prices come from the PostgreSQL price list, not the model. Invoices are drawn in memory and sent back on WhatsApp.",
+      "Twilio, Groq Whisper and Gemini turn voice notes into PostgreSQL entries, with AI output validated by Zod.",
+      "Durable, idempotent webhook pipeline on Express and BullMQ: a replay of 3,000 deliveries produced zero duplicate messages.",
+      "Crash-safe: each message is stored before queueing, a sweeper re-queues lost or stalled jobs within 60 s, and row-locked transactions with integer-paise math keep balances exact.",
+      "Twilio signature checks, registered-sender access, bcrypt and rate-limited login.",
     ],
-    stack: ["Node.js", "TypeScript", "Next.js", "PostgreSQL", "Redis", "BullMQ", "Gemini API", "Llama-3", "Tailwind CSS", "JWT"],
+    proof: [
+      { value: "3,000", label: "deliveries replayed" },
+      { value: "0", label: "duplicate messages" },
+      { value: "47.6 ms", label: "p95 acknowledgement" },
+    ],
+    stack: ["Node.js", "TypeScript", "Express.js", "Next.js", "PostgreSQL", "Redis", "BullMQ", "Twilio", "Groq Whisper", "Gemini API", "Zod"],
     links: { live: "https://voice-khata.vercel.app/", github: "https://github.com/swatishah946/VoiceKhata" },
   },
   {
@@ -101,12 +152,12 @@ export const projects: Project[] = [
     period: "Jan – Feb 2026",
     audience: "Students studying alone or in groups",
     summary:
-      "Students upload their notes and ask questions answered from those PDFs, with the sections cited. A research agent handles open-ended questions.",
+      "Students upload their PDFs and get answers cited by file and page. A Deep Research mode writes cited reports from the web, and study rooms let groups work together live.",
     flow: ["PDF upload", "Embeddings", "Vector Search", "LangChain.js", "Gemini"],
     highlights: [
-      "RAG pipeline on MongoDB Atlas Vector Search and LangChain.js for long, complex PDFs.",
-      "Deep-research agent built on the Tavily API for multi-step questions.",
-      "Socket.IO study rooms with synced Pomodoro timers; JWT sessions with email verification.",
+      "Multi-user RAG with LangChain.js, Gemini embeddings and MongoDB Atlas Vector Search: the top 5 user-filtered chunks (800 characters, 200 overlap) produce cited answers, with p50/p95 latency tracked across all 5 stages.",
+      "Deep Research mode: the Tavily API searches the web and Gemini condenses the top 5 sources into a cited, downloadable Markdown report, with 60 s timeouts and backoff retries on every AI call.",
+      "Socket.IO study rooms joined with 6-character codes and checked per connection with JWT; bcrypt passwords, 10-minute email OTP and per-user rate limiting.",
     ],
     stack: ["Node.js", "Express.js", "React.js", "MongoDB", "Vector Search", "LangChain.js", "Gemini API", "Socket.IO", "JWT"],
     links: { live: "https://nowledgehub.vercel.app/", github: "https://github.com/swatishah946/NowledgeHub" },
@@ -116,6 +167,7 @@ export const projects: Project[] = [
     name: "VedaAI",
     tagline: "Exam papers generated from a teacher’s own material",
     status: "Live",
+    period: "May – Jun 2026",
     audience: "Teachers preparing assessments",
     summary:
       "A teacher uploads a PDF and sets the subject, questions and marks. VedaAI returns an editable paper that exports as an A4 PDF.",
@@ -126,6 +178,7 @@ export const projects: Project[] = [
       "A review step lets teachers edit questions and marks before publishing.",
     ],
     proof: [{ value: "<20 ms", label: "cached history loads" }],
+    credit: "Built during my Full Stack Developer internship at Moonstack Private Limited.",
     stack: ["Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "Redis", "BullMQ", "Gemini API", "Socket.IO"],
     links: { live: "https://veda-ai-ai-asssessment-creator.vercel.app/", github: "https://github.com/swatishah946/VedaAI-AI-Asssessment-Creator" },
   },
@@ -164,18 +217,23 @@ export const alsoBuilt = [
 
 export const skillGroups = [
   { name: "Languages", items: ["C/C++", "Python", "JavaScript", "TypeScript", "SQL"] },
+  { name: "Frontend", items: ["React.js", "Next.js", "React Native", "Expo", "Tailwind CSS"] },
   {
-    name: "Backend and web",
-    items: ["Node.js", "Express.js", "Next.js", "React.js", "Django", "REST APIs", "Socket.IO", "JWT", "Tailwind CSS"],
+    name: "Backend",
+    items: ["Node.js", "Express.js", "Django", "Django REST Framework", "FastAPI", "REST APIs", "Socket.IO", "JWT"],
   },
-  { name: "Databases", items: ["MongoDB", "PostgreSQL", "Redis", "Vector Search"] },
-  { name: "Generative AI", items: ["LLM integration", "Prompt engineering", "RAG", "LangChain.js", "Gemini API", "Llama-3"] },
-  { name: "Cloud and tools", items: ["Docker", "Azure", "Nginx", "BullMQ", "Linux", "Git", "Postman", "Vercel", "Render", "CI/CD"] },
+  { name: "Databases", items: ["PostgreSQL", "MongoDB", "Redis", "Vector Search"] },
+  { name: "AI and LLMs", items: ["LLM integration", "RAG", "LangChain.js", "Gemini API", "Groq Whisper", "OR-Tools", "Prompt engineering"] },
+  {
+    name: "DevOps and tools",
+    items: ["Docker", "Azure", "Nginx", "Linux", "CI/CD", "Git", "Postman", "Vercel", "Render", "BullMQ", "Celery", "Jest"],
+  },
 ];
 
 // Map display names in skillGroups to the names projects use, where they differ.
 export const skillAliases: Record<string, string> = {
   "LLM integration": "Gemini API",
+  "Django REST Framework": "Django",
 };
 
 export const problemSolving = {
@@ -189,6 +247,11 @@ export const problemSolving = {
 };
 
 export const recognition = [
+  {
+    title: "Research paper, MAI 2026",
+    result: "Accepted",
+    detail: "Co-authored “NAVIGAT: A Lightweight Heterogeneous GNN Framework for Multi-Sensor Indoor Localization”, peer-reviewed and accepted at MAI 2026, SVNIT Surat.",
+  },
   { title: "ICPC AlgoQueen 2026", result: "Rank 90", detail: "National competitive programming contest — top 100." },
   { title: "Innerve 9, AIT Pune", result: "Top 30 of 5,000+ teams", detail: "Built a logistics platform in a 24-hour hackathon (top 0.6%)." },
   { title: "Flipkart GRID 8.0", result: "Semi-finalist", detail: "Flipkart’s national-level engineering competition." },
@@ -206,4 +269,4 @@ export const education = [
   { place: "Roop Nagar Public School", what: "Class X, CBSE", when: "2021", score: "95.5%" },
 ];
 
-export const coursework = ["DSA", "OOP", "Operating systems", "DBMS", "DAA", "Computer networks", "Cloud computing", "SDLC"];
+export const coursework = ["Data structures and algorithms", "OOP", "Operating systems", "DBMS", "Computer networks"];

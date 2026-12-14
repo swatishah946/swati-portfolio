@@ -2,11 +2,12 @@ import {
   siC, siCelery, siCodechef, siCodeforces, siDjango, siDocker, siExpress, siGit, siGithub, siGooglegemini,
   siJavascript, siJsonwebtokens, siLangchain, siLeetcode, siLinux, siMeta, siMongodb, siNextdotjs, siNginx,
   siNodedotjs, siPostgresql, siPostman, siPython, siReact, siRedis, siRender, siSocketdotio, siTailwindcss,
-  siTypescript, siVercel, siWhatsapp, siCloudinary,
+  siTypescript, siVercel, siWhatsapp, siCloudinary, siFastapi, siExpo, siJest, siZod,
 } from "simple-icons";
 import {
   Bot, Braces, Cloud, Database, FileText, ListOrdered, MessageSquareCode, Mic, Network, RefreshCw,
-  ScanSearch, TextSearch, UserRound, Users, Webhook, Workflow, DoorOpen, type LucideIcon,
+  ScanSearch, TextSearch, UserRound, Users, Webhook, Workflow, DoorOpen, Waypoints, TriangleAlert, ShieldCheck,
+  UserCheck, Radio, AudioLines, CheckCheck, MessageCircle, type LucideIcon,
 } from "lucide-react";
 
 type Brand = { path: string };
@@ -22,6 +23,8 @@ const BRANDS: Record<string, Brand> = {
   Linux: siLinux, Git: siGit, GitHub: siGithub, Postman: siPostman, Vercel: siVercel, Render: siRender,
   "LangChain.js": siLangchain, "Gemini API": siGooglegemini, Gemini: siGooglegemini, "Llama-3": siMeta,
   Celery: siCelery, WhatsApp: siWhatsapp, Cloudinary: siCloudinary,
+  FastAPI: siFastapi, Expo: siExpo, Jest: siJest, Zod: siZod, "React Native": siReact,
+  "Django REST Framework": siDjango, "Redis Streams": siRedis,
   LeetCode: siLeetcode, Codeforces: siCodeforces, CodeChef: siCodechef,
 };
 
@@ -30,6 +33,9 @@ const CONCEPTS: Record<string, LucideIcon> = {
   "Prompt engineering": MessageSquareCode, RAG: TextSearch, BullMQ: ListOrdered, Azure: Cloud, "CI/CD": Workflow,
   Webhook: Webhook, "PDF bill": FileText, "PDF upload": FileText, Embeddings: Braces,
   "Voice survey": Mic, Profile: UserRound, Matching: Users, "Room allocation": DoorOpen, "Re-match": RefreshCw,
+  "OR-Tools": Waypoints, "OR-Tools CP-SAT": Waypoints, Disruption: TriangleAlert, "Rule validator": ShieldCheck,
+  "Manager approval": UserCheck, WebSockets: Radio, "Groq Whisper": AudioLines, "Owner confirms": CheckCheck,
+  Twilio: MessageCircle,
 };
 
 export function hasTechIcon(name: string) {

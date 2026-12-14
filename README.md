@@ -13,7 +13,7 @@ Production check: `npm run build && npm start`.
 
 ## Edit the content
 
-Almost everything on the page comes from **`data/swati.ts`** — projects, "how it works" flows, skills, ratings, education, links. Change it there and every section (and the Ask assistant) updates.
+Almost everything on the page comes from **`data/swati.ts`** — experience, projects, "how it works" flows, skills, ratings, education, links. Change it there and every section (and the Ask assistant) updates.
 
 - Resume download: replace `public/Swati_Shah_Resume.pdf`.
 - Tech icons: `components/TechIcon.tsx` maps each tool name to a Simple Icons logo (or a Lucide icon for general ideas like RAG or REST APIs).

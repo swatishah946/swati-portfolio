@@ -11,9 +11,9 @@ const OUTSIDE_PROJECTS: Record<string, string> = {
   Linux: "Day-to-day development and server deployments.",
   Git: "Every project here lives on GitHub.",
   Postman: "API testing while building the REST backends.",
-  Vercel: "Hosts the VoiceKhata, NowledgeHub and VedaAI front ends.",
-  Render: "Hosts the NowledgeHub and VedaAI APIs.",
-  "Prompt engineering": "Strict JSON prompts in VoiceKhata, NexusDesk and VedaAI.",
+  Vercel: "Hosts the BaySync, VoiceKhata, NowledgeHub and VedaAI front ends.",
+  Render: "Hosts the NowledgeHub and VedaAI APIs, and the BaySync backend.",
+  "Prompt engineering": "Structured, validated AI output in BaySync, VoiceKhata, NexusDesk and VedaAI.",
 };
 
 function usedIn(skill: string) {
@@ -40,7 +40,7 @@ function Usage({ skill }: { skill: string }) {
             .
           </>
         ) : (
-          <> — {note ?? "Used in coursework and smaller builds."}</>
+          <> — {note ?? "Not part of the projects shown here."}</>
         )}
       </span>
     </p>
@@ -82,13 +82,10 @@ export function Stack() {
             {picked?.group === g.name ? <Usage skill={picked.skill} /> : null}
           </div>
         ))}
-        <div className="tool-card" data-spotlight>
-          <h3 className="h4">Coursework</h3>
-          <ul className="flex flex-wrap gap-2">
-            {coursework.map((c) => <li key={c} className="chip">{c}</li>)}
-          </ul>
-        </div>
       </div>
+      <p className="mt-8 small muted" data-reveal>
+        <span className="ink font-semibold">CS fundamentals:</span> {coursework.join(", ")}.
+      </p>
     </section>
   );
 }

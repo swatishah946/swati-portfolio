@@ -1,4 +1,4 @@
-import { profile, projects, alsoBuilt, skillGroups, problemSolving, recognition, leadership, education, coursework } from "@/data/swati";
+import { profile, experience, projects, alsoBuilt, skillGroups, problemSolving, recognition, leadership, education, coursework } from "@/data/swati";
 
 // Plain-text fact sheet built from data/swati.ts, so the assistant can never drift from the site.
 export function factSheet(): string {
@@ -7,6 +7,12 @@ export function factSheet(): string {
   lines.push(`Intro: ${profile.intro}`);
   profile.about.forEach((p) => lines.push(`About: ${p}`));
   lines.push(`Email: ${profile.email}. GitHub: ${profile.social.github}. LinkedIn: ${profile.social.linkedin}.`);
+  lines.push("");
+  lines.push("EXPERIENCE");
+  experience.forEach((e) => {
+    lines.push(`- ${e.role}, ${e.company} (${e.period}). Project: ${e.project.name}.`);
+    e.points.forEach((pt) => lines.push(`  * ${pt}`));
+  });
   lines.push("");
   lines.push("PROJECTS");
   projects.forEach((p) => {
@@ -22,7 +28,7 @@ export function factSheet(): string {
   lines.push("");
   lines.push("SKILLS");
   skillGroups.forEach((g) => lines.push(`- ${g.name}: ${g.items.join(", ")}`));
-  lines.push(`- Coursework: ${coursework.join(", ")}`);
+  lines.push(`- CS fundamentals: ${coursework.join(", ")}`);
   lines.push("");
   lines.push(`PROBLEM SOLVING: ${problemSolving.solved} DSA problems solved.`);
   problemSolving.profiles.forEach((p) => lines.push(`- ${p.site}: ${p.title} ${p.rating} (${p.note})`));
@@ -57,6 +63,13 @@ const topics: Topic[] = [
       `${p.name}: ${p.tagline}.\n\n${p.summary}\n\n${list(p.highlights)}\n\n${p.credit ? p.credit + "\n" : ""}Stack: ${p.stack.slice(0, 7).join(", ")}.`,
   })),
   {
+    keys: ["experience", "internship", "moonstack", "worked", "company", "job experience"],
+    answer: () =>
+      experience
+        .map((e) => `${e.role} at ${e.company} (${e.period}), where she built ${e.project.name}.\n\n${list(e.points)}`)
+        .join("\n\n"),
+  },
+  {
     keys: ["project", "portfolio", "what has she made"],
     answer: () =>
       `Swati's main projects:\n${list(projects.map((p) => `${p.name}: ${p.tagline}`))}\n\nAsk about any one of them for the architecture.`,
@@ -64,12 +77,12 @@ const topics: Topic[] = [
   {
     keys: ["rag", "vector", "langchain", "llm", "gemini", " ai", "ai ", "prompt"],
     answer: () =>
-      `Swati's AI work is mostly LLMs wired into real backends:\n- RAG over PDFs with MongoDB Atlas Vector Search and LangChain.js (NowledgeHub)\n- Strict JSON output from Gemini and Llama-3 so code can trust the result (VoiceKhata, NexusDesk, VedaAI)\n- AI calls kept off the request path with BullMQ or Celery, with retries and fallbacks`,
+      `Swati's AI work is mostly LLMs wired into real backends:\n- RAG over PDFs with MongoDB Atlas Vector Search and LangChain.js (NowledgeHub)\n- Validated, structured output from Gemini so code can trust the result (VoiceKhata, NexusDesk, VedaAI)\n- Gemini assistance in BaySync with guards that block AI-invented numbers and a rule-based fallback\n- AI calls kept off the request path with BullMQ or Celery, with retries and fallbacks`,
   },
   {
     keys: ["queue", "bullmq", "redis", "backend", "scale", "fault", "reliab", "system design", "avoid losing", "lose", "retry", "idempoten", "fallback"],
     answer: () =>
-      `Reliability shows up across her backends:\n- VoiceKhata replies 200 OK to WhatsApp instantly, queues work in BullMQ, de-duplicates retries with SHA-256 and falls back between AI models.\n- NexusDesk runs AI in Celery so ticket creation never waits, and fixed an N+1 pattern (303 queries → 2 per page).\n- VedaAI returns 202 Accepted and notifies the page over Socket.IO when generation finishes.`,
+      `Reliability shows up across her backends:\n- VoiceKhata stores each message before queueing it in BullMQ; a replay of 3,000 deliveries produced zero duplicates, and a sweeper re-queues stalled jobs within 60 s.\n- BaySync uses a transactional outbox, Redis Streams and WebSockets so no schedule change is lost.\n- NexusDesk runs AI in Celery so ticket creation never waits, and fixed an N+1 pattern (303 queries → 2 per page).\n- VedaAI returns 202 Accepted and notifies the page over Socket.IO when generation finishes.`,
   },
   {
     keys: ["skill", "stack", "tech", "language", "know"],
@@ -81,7 +94,7 @@ const topics: Topic[] = [
       `Problem solving:\n- LeetCode Knight, 1870 (top 6%)\n- Codeforces Pupil, 1344+\n- 750+ DSA problems solved\n- ICPC AlgoQueen 2026: rank 90`,
   },
   {
-    keys: ["hackathon", "achievement", "award", "flipkart", "innerve", "win"],
+    keys: ["hackathon", "achievement", "award", "flipkart", "innerve", "win", "research", "paper", "publication", "navigat"],
     answer: () => `Recognition:\n${list(recognition.map((r) => `${r.title}: ${r.result}. ${r.detail}`))}`,
   },
   {
@@ -95,7 +108,7 @@ const topics: Topic[] = [
   {
     keys: ["hire", "why", "fit", "intern", "available", "role", "job"],
     answer: () =>
-      `Swati is looking for full-stack and AI internships. She has built four AI products end to end (queues, databases, LLM pipelines and front ends) plus the team project BondSpace, and backs it with strong fundamentals: LeetCode Knight (top 6%) and 750+ problems solved. Reach her at ${profile.email}.`,
+      `Swati is looking for full-stack and AI internships. She interned as a Full Stack Developer at Moonstack Private Limited, has built AI products end to end (queues, databases, LLM pipelines and front ends) including BaySync and VoiceKhata, co-authored a research paper accepted at MAI 2026, and backs it with strong fundamentals: LeetCode Knight (top 6%) and 750+ problems solved. Reach her at ${profile.email}.`,
   },
   {
     keys: ["contact", "email", "reach", "resume", "cv", "linkedin", "github"],
@@ -116,5 +129,5 @@ export function answerFromFacts(question: string): string {
     }
   }
   if (best) return best.answer();
-  return `I can answer questions about Swati's projects (VoiceKhata, NexusDesk, NowledgeHub, VedaAI, BondSpace), her stack, problem-solving record, education and how to reach her. For anything else, email ${profile.email}.`;
+  return `I can answer questions about Swati's projects (BaySync, VoiceKhata, NexusDesk, NowledgeHub, VedaAI, BondSpace), her internship, stack, problem-solving record, education and how to reach her. For anything else, email ${profile.email}.`;
 }
