@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
+import { Experience } from "@/components/Experience";
 import { Work } from "@/components/Work";
 import { Stack } from "@/components/Stack";
 import { ProblemSolving } from "@/components/ProblemSolving";
@@ -42,6 +43,7 @@ export default function Home() {
       <main>
         <Hero />
         <ToolMarquee />
+        <Experience />
         <Work />
         <Stack />
         <ProblemSolving />

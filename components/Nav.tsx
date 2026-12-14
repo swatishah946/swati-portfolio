@@ -6,6 +6,7 @@ import { profile } from "@/data/swati";
 import { ThemeToggle } from "./ThemeToggle";
 
 const LINKS = [
+  { href: "#experience", label: "Experience" },
   { href: "#work", label: "Work" },
   { href: "#tools", label: "Tools" },
   { href: "#problem-solving", label: "Problem solving" },
