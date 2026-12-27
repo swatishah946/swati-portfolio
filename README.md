@@ -1,6 +1,6 @@
 # Swati Shah — Portfolio
 
-Personal site for Swati Shah, full-stack developer (IIIT Kota). Built with Next.js 14, TypeScript, Tailwind CSS and GSAP.
+Personal site for Swati Shah, full-stack and AI developer (IIIT Kota). Built with Next.js 14, TypeScript, Tailwind CSS and GSAP.
 
 ## Run it
 

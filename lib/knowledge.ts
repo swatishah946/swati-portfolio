@@ -52,7 +52,7 @@ Rules:
 FACTS
 ${factSheet()}`;
 
-type Topic = { keys: string[]; answer: () => string };
+type Topic = { keys: string[]; answer: (q: string) => string };
 
 const list = (items: string[]) => items.map((i) => `- ${i}`).join("\n");
 
@@ -77,7 +77,16 @@ const topics: Topic[] = [
   {
     keys: ["rag", "vector", "langchain", "llm", "gemini", " ai", "ai ", "prompt"],
     answer: () =>
-      `Swati's AI work is mostly LLMs wired into real backends:\n- RAG over PDFs with MongoDB Atlas Vector Search and LangChain.js (NowledgeHub)\n- Validated, structured output from Gemini so code can trust the result (VoiceKhata, NexusDesk, VedaAI)\n- Gemini assistance in BaySync with guards that block AI-invented numbers and a rule-based fallback\n- AI calls kept off the request path with BullMQ or Celery, with retries and fallbacks`,
+      `Swati's AI work is mostly LLMs wired into real backends:\n- RAG over PDFs with MongoDB Atlas Vector Search and LangChain.js (NowledgeHub)\n- Validated, structured output from Gemini so code can trust the result (VoiceKhata, NexusDesk, VedaAI)\n- Gemini assistance in BaySync with guards that block AI-invented numbers and a rule-based fallback\n- AI calls kept off the request path with BullMQ or Celery, with retries and fallbacks\n- She also trains models in PyTorch: NaviGAT is a graph attention network for indoor positioning, deployed with ONNX and FastAPI`,
+  },
+  {
+    keys: ["machine learning", "pytorch", "model", "train", "gnn", "graph", " ml "],
+    answer: () => {
+      const n = projects.find((p) => p.id === "navigat");
+      return n
+        ? `Yes. Swati trains models in PyTorch. Her main ML project is NaviGAT, which ${n.tagline.charAt(0).toLowerCase() + n.tagline.slice(1)}.\n\n${list(n.highlights)}\n\nThe model is deployed with ONNX and FastAPI as a live demo where Wi-Fi can be switched off. She also works with ${n.stack.filter((t) => !["Python", "PyTorch", "ONNX", "FastAPI", "Docker"].includes(t)).join(", ")}, Pandas and NumPy.\n${n.credit ?? ""}`
+        : "";
+    },
   },
   {
     keys: ["queue", "bullmq", "redis", "backend", "scale", "fault", "reliab", "system design", "avoid losing", "lose", "retry", "idempoten", "fallback"],
@@ -91,11 +100,17 @@ const topics: Topic[] = [
   {
     keys: ["leetcode", "codeforces", "codechef", "dsa", "competitive", "rating", "contest", "icpc", "algo"],
     answer: () =>
-      `Problem solving:\n- LeetCode Knight, 1870 (top 6%)\n- Codeforces Pupil, 1344+\n- 750+ DSA problems solved\n- ICPC AlgoQueen 2026: rank 90`,
+      `Problem solving:\n- LeetCode Knight, 1870 (top 6%)\n- Codeforces Pupil, 1344\n- 750+ DSA problems solved\n- ICPC AlgoQueen 2026: top 100`,
   },
   {
     keys: ["hackathon", "achievement", "award", "flipkart", "innerve", "win", "research", "paper", "publication", "navigat"],
-    answer: () => `Recognition:\n${list(recognition.map((r) => `${r.title}: ${r.result}. ${r.detail}`))}`,
+    answer: (q) => {
+      const paper = recognition.find((r) => r.title.startsWith("Research paper"));
+      if (paper && /research|paper|publication|mai 2026/.test(q)) {
+        return `${paper.title} (${paper.result}): ${paper.detail}\n\nHer NaviGAT portfolio project is separate work; ask about NaviGAT for its results.`;
+      }
+      return `Recognition:\n${list(recognition.map((r) => `${r.title}: ${r.result}. ${r.detail}`))}`;
+    },
   },
   {
     keys: ["lead", "club", "secretary", "logistic", "sport"],
@@ -108,7 +123,7 @@ const topics: Topic[] = [
   {
     keys: ["hire", "why", "fit", "intern", "available", "role", "job"],
     answer: () =>
-      `Swati is looking for full-stack and AI internships. She interned as a Full Stack Developer at Moonstack Private Limited, has built AI products end to end (queues, databases, LLM pipelines and front ends) including BaySync and VoiceKhata, co-authored a research paper accepted at MAI 2026, and backs it with strong fundamentals: LeetCode Knight (top 6%) and 750+ problems solved. Reach her at ${profile.email}.`,
+      `Swati is looking for full-stack, AI and ML roles. She interned as a Full Stack Developer at Moonstack Private Limited, has built AI products end to end (queues, databases, LLM pipelines and front ends) including BaySync and VoiceKhata, trains and deploys ML models such as NaviGAT (3.24 m mean indoor-positioning error on unseen walks), co-authored a research paper accepted at MAI 2026, and backs it with strong fundamentals: LeetCode Knight (top 6%) and 750+ problems solved. Reach her at ${profile.email}.`,
   },
   {
     keys: ["contact", "email", "reach", "resume", "cv", "linkedin", "github"],
@@ -128,6 +143,6 @@ export function answerFromFacts(question: string): string {
       bestScore = score;
     }
   }
-  if (best) return best.answer();
-  return `I can answer questions about Swati's projects (BaySync, VoiceKhata, NexusDesk, NowledgeHub, VedaAI, BondSpace), her internship, stack, problem-solving record, education and how to reach her. For anything else, email ${profile.email}.`;
+  if (best) return best.answer(q);
+  return `I can answer questions about Swati's projects (BaySync, NaviGAT, VoiceKhata, NowledgeHub, VedaAI, NexusDesk, BondSpace), her internship, stack, problem-solving record, education and how to reach her. For anything else, email ${profile.email}.`;
 }

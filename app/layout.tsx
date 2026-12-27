@@ -5,12 +5,12 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Swati Shah — Full-stack developer",
+  title: "Swati Shah — Full-stack and AI developer",
   description:
-    "Swati Shah is a full-stack developer and computer science student at IIIT Kota, building web applications and AI-powered products.",
+    "Swati Shah is a full-stack and AI developer and final-year computer science student at IIIT Kota, building web applications, GenAI products and machine learning models.",
   openGraph: {
-    title: "Swati Shah — Full-stack developer",
-    description: "Full-stack developer building web applications and AI-powered products.",
+    title: "Swati Shah — Full-stack and AI developer",
+    description: "Full-stack and AI developer building web applications, GenAI products and machine learning models.",
     type: "website",
   },
 };
