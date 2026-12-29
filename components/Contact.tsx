@@ -42,13 +42,13 @@ export function Footer() {
 
   return (
     <footer id="contact" className="closing mt-8">
-      <WordMarquee words={["Open to internships", "Full-stack development", "AI products", "Let’s build something useful"]} />
+      <WordMarquee words={["Open to full-stack and AI roles", "Full-stack development", "AI products", "Let’s build something useful"]} />
       <div className="page pt-[clamp(48px,7vw,88px)] pb-10">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           <div className="flex flex-col gap-7">
             <h2 className="h2 split"><Split text="Get in touch" /></h2>
             <p className="lede" data-reveal>
-              I’m looking for full-stack and AI internships. Email is the quickest way to reach me.
+              I’m looking for full-stack, AI and ML roles. Email is the quickest way to reach me.
             </p>
             <a
               ref={emailRef}

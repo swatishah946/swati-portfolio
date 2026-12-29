@@ -242,6 +242,9 @@ button.chip:hover { border-color: rgb(var(--ink) / 0.55); color: rgb(var(--ink))
 .tool-grid { display: grid; gap: 14px; }
 @media (min-width: 720px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1080px) { .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* A card left alone on the last row spans the full width, so the grid stays balanced. */
+@media (min-width: 720px) and (max-width: 1079px) { .tool-grid > .tool-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 1080px) { .tool-grid > .tool-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; } }
 .tool-card { padding: 22px; border-radius: 18px; border: 1px solid rgb(var(--line)); background: rgb(var(--slab) / 0.55); display: flex; flex-direction: column; gap: 14px; }
 .usage { border-top: 1px dashed rgb(var(--line)); padding-top: 12px; }
 

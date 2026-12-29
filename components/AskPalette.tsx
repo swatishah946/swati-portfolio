@@ -11,7 +11,8 @@ const SUGGESTIONS = [
   "How does BaySync replan a workshop?",
   "How does VoiceKhata avoid losing a voice note?",
   "What's her competitive programming record?",
-  "Why would she be a good intern?",
+  "How does NaviGAT work without Wi-Fi?",
+  "Why should we hire Swati?",
   "How do I contact her?",
 ];
 

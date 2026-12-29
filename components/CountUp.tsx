@@ -8,7 +8,8 @@ import { useEffect, useRef, useState } from "react";
  * always correct without JavaScript or with reduced motion.
  */
 export function CountUp({ value, duration = 1400 }: { value: string; duration?: number }) {
-  const m = value.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
+  // A before → after value like "46 → 4 min" has two numbers, so it is shown as plain text.
+  const m = value.includes("→") ? null : value.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
   const [text, setText] = useState(value);
   const ref = useRef<HTMLSpanElement>(null);
 

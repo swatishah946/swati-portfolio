@@ -5,15 +5,29 @@ import { projects, skillGroups, skillAliases, coursework } from "@/data/swati";
 import { TechIcon } from "./TechIcon";
 import { Split } from "./Motion";
 
+// One true line for each skill that no project's stack lists.
 const OUTSIDE_PROJECTS: Record<string, string> = {
   "C/C++": "My language for competitive programming.",
-  SQL: "Behind the PostgreSQL schemas in VoiceKhata and NexusDesk.",
+  JavaScript: "Used across the React and Node.js work here, alongside TypeScript.",
+  SQL: "Behind the PostgreSQL schemas in BaySync, VoiceKhata and NexusDesk.",
+  "React Native": "For mobile apps; not part of the projects shown here.",
+  Expo: "Tooling for React Native apps.",
+  "REST APIs": "Every backend here exposes REST APIs.",
+  RAG: "Powers NowledgeHub’s answers from PDFs.",
+  Embeddings: "Gemini embeddings power NowledgeHub’s PDF search.",
+  "Structured output": "Schema-checked AI output in VoiceKhata and VedaAI.",
+  "Prompt engineering": "Structured, validated AI output in BaySync, VoiceKhata, NexusDesk and VedaAI.",
+  Pandas: "Data preparation in NaviGAT.",
+  NumPy: "Data preparation in NaviGAT.",
+  "Graph neural networks": "NaviGAT’s graph attention network over phone sensor data.",
+  "Model evaluation": "NaviGAT, benchmarked against kNN, LightGBM and a GRU on unseen walks.",
+  Azure: "Cloud platform I’ve worked with.",
   Linux: "Day-to-day development and server deployments.",
   Git: "Every project here lives on GitHub.",
+  "GitHub Actions": "CI for VoiceKhata’s backend tests.",
   Postman: "API testing while building the REST backends.",
   Vercel: "Hosts the BaySync, VoiceKhata, NowledgeHub and VedaAI front ends.",
-  Render: "Hosts the NowledgeHub and VedaAI APIs, and the BaySync backend.",
-  "Prompt engineering": "Structured, validated AI output in BaySync, VoiceKhata, NexusDesk and VedaAI.",
+  Render: "Hosts NaviGAT, the NowledgeHub and VedaAI APIs, and the BaySync backend.",
 };
 
 function usedIn(skill: string) {

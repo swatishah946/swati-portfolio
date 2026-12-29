@@ -2,12 +2,14 @@ import {
   siC, siCelery, siCodechef, siCodeforces, siDjango, siDocker, siExpress, siGit, siGithub, siGooglegemini,
   siJavascript, siJsonwebtokens, siLangchain, siLeetcode, siLinux, siMeta, siMongodb, siNextdotjs, siNginx,
   siNodedotjs, siPostgresql, siPostman, siPython, siReact, siRedis, siRender, siSocketdotio, siTailwindcss,
-  siTypescript, siVercel, siWhatsapp, siCloudinary, siFastapi, siExpo, siJest, siZod,
+  siTypescript, siVercel, siWhatsapp, siCloudinary, siFastapi, siExpo, siZod, siGithubactions,
+  siPytorch, siScikitlearn, siPandas, siNumpy, siOnnx,
 } from "simple-icons";
 import {
-  Bot, Braces, Cloud, Database, FileText, ListOrdered, MessageSquareCode, Mic, Network, RefreshCw,
+  Braces, Cloud, Database, FileText, ListOrdered, MessageSquareCode, Mic, Network, RefreshCw,
   ScanSearch, TextSearch, UserRound, Users, Webhook, Workflow, DoorOpen, Waypoints, TriangleAlert, ShieldCheck,
-  UserCheck, Radio, AudioLines, CheckCheck, MessageCircle, type LucideIcon,
+  UserCheck, Radio, AudioLines, CheckCheck, MessageCircle, Smartphone, Clock, Share2, Focus, BrainCircuit,
+  MapPinned, ChartColumn, FileJson, TreeDeciduous, type LucideIcon,
 } from "lucide-react";
 
 type Brand = { path: string };
@@ -23,19 +25,23 @@ const BRANDS: Record<string, Brand> = {
   Linux: siLinux, Git: siGit, GitHub: siGithub, Postman: siPostman, Vercel: siVercel, Render: siRender,
   "LangChain.js": siLangchain, "Gemini API": siGooglegemini, Gemini: siGooglegemini, "Llama-3": siMeta,
   Celery: siCelery, WhatsApp: siWhatsapp, Cloudinary: siCloudinary,
-  FastAPI: siFastapi, Expo: siExpo, Jest: siJest, Zod: siZod, "React Native": siReact,
+  FastAPI: siFastapi, Expo: siExpo, Zod: siZod, "React Native": siReact, "GitHub Actions": siGithubactions,
+  PyTorch: siPytorch, "scikit-learn": siScikitlearn, Pandas: siPandas, NumPy: siNumpy, ONNX: siOnnx,
   "Django REST Framework": siDjango, "Redis Streams": siRedis,
   LeetCode: siLeetcode, Codeforces: siCodeforces, CodeChef: siCodechef,
 };
 
 const CONCEPTS: Record<string, LucideIcon> = {
-  SQL: Database, "REST APIs": Network, "Vector Search": ScanSearch, "LLM integration": Bot,
+  SQL: Database, "REST APIs": Network, "Vector Search": ScanSearch,
   "Prompt engineering": MessageSquareCode, RAG: TextSearch, BullMQ: ListOrdered, Azure: Cloud, "CI/CD": Workflow,
   Webhook: Webhook, "PDF bill": FileText, "PDF upload": FileText, Embeddings: Braces,
   "Voice survey": Mic, Profile: UserRound, Matching: Users, "Room allocation": DoorOpen, "Re-match": RefreshCw,
   "OR-Tools": Waypoints, "OR-Tools CP-SAT": Waypoints, Disruption: TriangleAlert, "Rule validator": ShieldCheck,
   "Manager approval": UserCheck, WebSockets: Radio, "Groq Whisper": AudioLines, "Owner confirms": CheckCheck,
-  Twilio: MessageCircle,
+  Twilio: MessageCircle, "Structured output": FileJson, LightGBM: TreeDeciduous,
+  "Graph neural networks": BrainCircuit, "Model evaluation": ChartColumn,
+  "Phone sensors": Smartphone, "Time alignment": Clock, "Sensor graph": Share2, "Graph attention": Focus,
+  "Live map": MapPinned,
 };
 
 export function hasTechIcon(name: string) {
